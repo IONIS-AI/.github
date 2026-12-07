@@ -22,7 +22,7 @@ squares, a band and the conditions, on a world map.
 - Predicts HF propagation (SNR) between any two points, any band, any time
 - Built on the largest curated amateur radio propagation dataset that we know of
 - Uses real-time solar flux (SFI) and geomagnetic (Kp) indices
-- Validated against VOACAP: Pearson +0.49 vs +0.02, 84% recall on independent live data
+- Passes all 17 operator-grounded path tests, with every result reproducible from the published data and code
 
 ## Packages
 
@@ -67,12 +67,15 @@ post-inference clamp for high-band night closure. Trained on 38.8M samples drawn
 WSPR, contest and DXpedition signatures. Weights on
 [Hugging Face](https://huggingface.co/ionis-ai/ionis-v22-gamma).
 
-| Metric | IONIS V22-gamma | VOACAP |
-|:-------|:----------------|:-------|
-| Pearson correlation | **+0.49** | +0.02 |
-| RMSE | **0.821σ** | — |
-| KI7MT operator tests | **17/17** | — |
-| TST-900 band x time | **9/11** | — |
+| Metric | IONIS V22-gamma |
+|:-------|:----------------|
+| KI7MT operator-grounded tests | **17/17** |
+| TST-900 band × time | **9/11** |
+| Validation RMSE | **0.835σ** |
+| Validation Pearson correlation | **+0.459** |
+
+Produced by `ionis-validate test`; the [model card](https://huggingface.co/ionis-ai/ionis-v22-gamma)
+has the full evaluation and its limits.
 
 ## Data Pipeline
 

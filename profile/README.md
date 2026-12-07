@@ -106,7 +106,7 @@ wspr = load_dataset("ionis-ai/ionis-signatures", "wspr")
 **3. The model:** predict any path and run the test suites, on any platform. CPU is enough.
 
 ```bash
-pip install ionis-validate
+uv tool install ionis-validate
 ionis-validate predict --tx-grid FN20 --rx-grid IO91 --band 20m --sfi 150 --kp 2 --hour 14 --month 6
 ```
 

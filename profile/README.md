@@ -2,14 +2,25 @@
 
 *The logs were speaking for decades, but nobody was listening. Now we're listening.*
 
-IONIS is an open-source HF radio propagation prediction system trained on
-14+ billion amateur radio observations (WSPR, RBN, Contest, PSK Reporter). It predicts
-signal-to-noise ratio for any HF path on Earth using real-time solar conditions.
+IONIS is an open-source HF radio propagation prediction system. It predicts signal-to-noise ratio
+for any HF path on Earth using real-time solar conditions.
+
+**The numbers, and what each one counts:**
+
+| | |
+|:--|:--|
+| **13.9 billion** observations collected | WSPR, RBN, PSK Reporter, contest logs and DXpeditions |
+| **10.2 billion** used to build the signatures | what passed the quality filters |
+| **175 million** propagation signatures | published on [Hugging Face](https://huggingface.co/datasets/ionis-ai/ionis-signatures) |
+| **38.8 million** training samples | drawn from the WSPR, contest and DXpedition signatures |
+
+**[Try it in your browser](https://huggingface.co/spaces/ionis-ai/path-prediction)**: no install, two grid
+squares, a band and the conditions, on a world map.
 
 ## What It Does
 
 - Predicts HF propagation (SNR) between any two points, any band, any time
-- Trained on the largest curated amateur radio propagation dataset that we know of
+- Built on the largest curated amateur radio propagation dataset that we know of
 - Uses real-time solar flux (SFI) and geomagnetic (Kp) indices
 - Validated against VOACAP: Pearson +0.49 vs +0.02, 84% recall on independent live data
 
@@ -29,23 +40,32 @@ signal-to-noise ratio for any HF path on Earth using real-time solar conditions.
 
 ## Datasets
 
-175M+ aggregated propagation signatures derived from 14 billion observations,
-distributed as SQLite files on [SourceForge](https://sourceforge.net/projects/ionis-ai/).
+175 million propagation signatures, built from 10.2 billion of the 13.9 billion observations
+collected. Published on [Hugging Face](https://huggingface.co/datasets/ionis-ai/ionis-signatures) as
+Parquet, and on [SourceForge](https://sourceforge.net/projects/ionis-ai/) as CSV.gz and SQLite: the
+same signatures, with the same checksums.
 
-| Source | Signatures | Raw Observations | Years |
-|:-------|:-----------|:-----------------|:------|
-| WSPR | 93.6M | 10.9B beacon spots | 2008–2026 |
-| Reverse Beacon Network | 67.3M | 2.26B CW/RTTY spots | 2009–2026 |
-| CQ Contest Logs | 5.7M | 234M SSB/RTTY QSOs | 2005–2025 |
-| DXpeditions | 260K | 3.9M rare-grid paths | 2009–2025 |
-| PSK Reporter | 8.4M | 514M+ FT8/WSPR spots | 2026+ |
-| Solar Indices | — | 77K daily/3-hour records | 2000–2026 |
+| Source | Signatures | Built from | Collected | Years |
+|:-------|-----------:|-----------:|----------:|:------|
+| WSPR | 93.6M | 8.91B beacon spots | 10.9B | 2008–2026 |
+| Reverse Beacon Network | 67.3M | 1.17B CW/RTTY spots | 2.26B | 2009–2026 |
+| PSK Reporter | 8.4M | 94.7M FT8/WSPR spots | 514M+ | 2026+ |
+| CQ Contest Logs | 5.7M | 31.1M SSB/RTTY QSOs | 234M | 2005–2025 |
+| DXpeditions | 260K | 3.1M rare-grid spots | 3.9M | 2009–2025 |
+| **Total** | **175M** | **10.2B** | **13.9B** | |
+
+*Collected* is the raw corpus; *built from* is what passed the filters (at least 5 observations per
+signature, SNR outliers and duplicates removed) and went into the signatures. PSK Reporter collection is
+ongoing, so its collected figure keeps growing. Solar indices (77K daily and 3-hour records, 2000–2026)
+are used for training but are not part of the published dataset.
 
 ## Model
 
 **IONIS V22-gamma + PhysicsOverrideLayer** (Production) — 205K parameter PyTorch model
 with physics-constrained solar and geomagnetic sidecars, plus a deterministic
-post-inference clamp for high-band night closure.
+post-inference clamp for high-band night closure. Trained on 38.8M samples drawn from the
+WSPR, contest and DXpedition signatures. Weights on
+[Hugging Face](https://huggingface.co/ionis-ai/ionis-v22-gamma).
 
 | Metric | IONIS V22-gamma | VOACAP |
 |:-------|:----------------|:-------|
@@ -69,17 +89,34 @@ All ingesters support `--full`, `--prime`, and `--dry-run` modes.
 | Solar | `solar-download` | `solar-ingest` | 15 min / 6 hr |
 | DSCOVR L1 | `dscovr-ingest` | `dscovr-ingest` | 15 min |
 
-## Install
+## Five ways in
+
+**1. In your browser:** [open the demo](https://huggingface.co/spaces/ionis-ai/path-prediction). Nothing to install.
+
+**2. The data, in Python:** 175M signatures as Parquet, five subsets, one schema.
+
+```python
+from datasets import load_dataset
+wspr = load_dataset("ionis-ai/ionis-signatures", "wspr")
+```
+
+**3. The model:** predict any path and run the test suites, on any platform. CPU is enough.
 
 ```bash
-# AI-assisted propagation analytics (any platform, via PyPI)
-pip install ionis-mcp
-ionis-download --bundle minimal   # ~430 MB — contest + solar + grids
-
-# Model validation (any platform, via PyPI)
 pip install ionis-validate
+ionis-validate predict --tx-grid FN20 --rx-grid IO91 --band 20m --sfi 150 --kp 2 --hour 14 --month 6
+```
 
-# Rocky Linux 9 / RHEL 9 (via COPR)
+**4. Ask your AI assistant:** an MCP server that answers propagation questions from the signatures.
+
+```bash
+uv tool install ionis-mcp
+ionis-download --bundle minimal   # 454 MB: contest + solar + grids
+```
+
+**5. Run the pipeline:** the ingesters and ClickHouse schemas, for Rocky Linux and RHEL 9 and 10 (via COPR).
+
+```bash
 dnf copr enable ki7mt/ionis-ai
 dnf install ionis-apps ionis-core
 ```

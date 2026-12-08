@@ -71,11 +71,16 @@ WSPR, contest and DXpedition signatures. Weights on
 |:-------|:----------------|
 | KI7MT operator-grounded tests | **17/17** |
 | TST-900 band × time | **9/11** |
-| Validation RMSE | **0.835σ** |
-| Validation Pearson correlation | **+0.459** |
+| Validation RMSE (held-out split of the training sources) | 0.835σ |
+| Validation Pearson correlation (same split) | +0.459 |
+| **PSK Reporter, never used in training** (8.37M paths) | **Pearson +0.021**, RMSE ~10 dB |
 
-Produced by `ionis-validate test`; the [model card](https://huggingface.co/ionis-ai/ionis-v22-gamma)
-has the full evaluation and its limits.
+The operator and TST-900 tests come from `ionis-validate test`; the validation figures come from the training
+run's record. The split comes from the same sources as the training data, so it measures fit. On independent
+data the model doesn't generalise yet: it learned "how strong a path is when heard" rather than "whether it is
+open". The [model card](https://huggingface.co/ionis-ai/ionis-v22-gamma) has the full evaluation and its
+limits, and the fix for the next version is being worked out in the open in
+[ionis-training#3](https://github.com/IONIS-AI/ionis-training/issues/3).
 
 ## Data Pipeline
 

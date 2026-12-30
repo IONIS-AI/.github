@@ -98,7 +98,7 @@ limits, and the fix for the next version is being worked out in the open in
 
 ## Data Pipeline
 
-Every feed keeps its original files, with checksums, before anything is loaded. Downloaders write to disk;
+Every feed's original files are kept, and each download is recorded with a checksum. Downloaders write to disk;
 ingesters load the raw tables, which hold what arrived. The cleaned tables are built from those in
 [ionis-core](https://github.com/IONIS-AI/ionis-core).
 

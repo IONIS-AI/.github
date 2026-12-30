@@ -46,7 +46,7 @@ The signatures and model below were built before this work and have not been reb
 | [ionis-core](https://github.com/IONIS-AI/ionis-core) | SQL/Shell | The IONIS Data Spec, the ClickHouse schemas, the silver build and the checks that test the data against the spec |
 | [ionis-cuda](https://github.com/IONIS-AI/ionis-cuda) | C++/CUDA | GPU-accelerated signature embedding engine |
 | [ionis-training](https://github.com/IONIS-AI/ionis-training) | Python | Model training, the evaluation harness and the training extract for V28 |
-| [ionis-mcp](https://github.com/IONIS-AI/ionis-mcp) | Python | MCP server for AI-assisted propagation analytics ([PyPI](https://pypi.org/project/ionis-mcp/)) |
+| [ionis-mcp](https://github.com/qso-graph/ionis-mcp) | Python | MCP server for AI-assisted propagation analytics ([PyPI](https://pypi.org/project/ionis-mcp/)) |
 | [ionis-jupyter](https://github.com/IONIS-AI/ionis-jupyter) | Python/Jupyter | Interactive notebooks for propagation research — 10 starter notebooks |
 | [ionis-validate](https://github.com/IONIS-AI/ionis-validate) | Python | Model validation CLI ([PyPI](https://pypi.org/project/ionis-validate/)) |
 | [ionis-hamstats](https://github.com/IONIS-AI/ionis-hamstats) | Python/MkDocs | [ham-stats.com](https://ham-stats.com) — live HF propagation reports |
